@@ -1,0 +1,23 @@
+{
+  "name": "ground-cafe-kiosk-server",
+  "version": "1.0.0",
+  "description": "GROUND CAFE 키오스크 Application 서버 (Middle layer)",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node scripts/run-api-tests.js memory",
+    "test:mysql": "node scripts/test-mysql.js",
+    "db:init": "node scripts/db-init.js",
+    "db:check": "node scripts/db-check.js",
+    "db:setup": "node scripts/db-setup.js",
+    "db:extras": "node scripts/db-extras.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6"
+  }
+}

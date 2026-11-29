@@ -1,0 +1,13 @@
++-------------------------------------------------------+
+| note                                                  |
++-------------------------------------------------------+
+| --- 아래 8개는 모두 오류가 나야 정상 ---              |
++-------------------------------------------------------+
+ERROR 3819 (HY000) at line 10: Check constraint 'ck_menu_price' is violated.
+ERROR 1452 (23000) at line 11: Cannot add or update a child row: a foreign key constraint fails (`ground_cafe`.`MENU`, CONSTRAINT `fk_menu_category` FOREIGN KEY (`category_id`) REFERENCES `CATEGORY` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)
+ERROR 1062 (23000) at line 12: Duplicate entry '아메리카노' for key 'MENU.uq_menu_name'
+ERROR 1364 (HY000) at line 13: Field 'image' doesn't have a default value
+ERROR 3819 (HY000) at line 14: Check constraint 'ck_orders_mode' is violated.
+ERROR 3819 (HY000) at line 15: Check constraint 'ck_item_quantity' is violated.
+ERROR 1062 (23000) at line 16: Duplicate entry '1008' for key 'PAYMENT.uq_payment_order'
+ERROR 1451 (23000) at line 17: Cannot delete or update a parent row: a foreign key constraint fails (`ground_cafe`.`MENU`, CONSTRAINT `fk_menu_category` FOREIGN KEY (`category_id`) REFERENCES `CATEGORY` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)

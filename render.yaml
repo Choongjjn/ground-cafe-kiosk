@@ -1,0 +1,32 @@
+# Render(render.com)에서 "New → Blueprint"로 이 저장소를 연결하면 이 설정으로 서버가 만들어진다.
+services:
+  - type: web
+    name: ground-cafe-kiosk
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: BASIC_AUTH
+        sync: false   # 배포 화면에서 "아이디:비밀번호" 형태로 직접 입력한다
+      # --- MySQL을 쓸 때만 (기본은 STORE=memory) ---
+      - key: STORE
+        value: memory   # MySQL을 연결했다면 mysql 로 바꾼다
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 3306
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: ground_cafe
+      - key: DB_SSL
+        value: "false"   # 클라우드 DB(TiDB, PlanetScale 등)는 true

@@ -1,0 +1,32 @@
+== 트리거: 2026-11-22 10:05 주문 (현재 조리중) ==
+-- 조리중 -> 전달완료 (건너뛰기)
+ERROR 1644 (45000) at line 1: 허용되지 않는 주문 상태 변경
+-- 조리중 -> 조리완료 (정상)
++----------+--------------+
+| order_id | order_status |
++----------+--------------+
+|     1001 | 조리완료     |
++----------+--------------+
+-- 조리중(11:20 주문) -> 주문취소 (조리 시작 후 취소)
+ERROR 1644 (45000) at line 1: 허용되지 않는 주문 상태 변경
+
+== 권한 ==
+-- gc_report: 통계 뷰 조회
++------------+-------------+-------------+
+| sales_date | order_count | total_sales |
++------------+-------------+-------------+
+| 2026-11-22 |           2 |       25000 |
+| 2026-11-23 |           1 |        6000 |
++------------+-------------+-------------+
+-- gc_report: INSERT
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'gc_report'@'localhost' for table 'CATEGORY'
+-- gc_report: SELECT ORDERS
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'gc_report'@'localhost' for table 'ORDERS'
+-- gc_app: DROP TABLE
+ERROR 1142 (42000) at line 1: DROP command denied to user 'gc_app'@'localhost' for table 'PAYMENT'
+-- gc_app: SELECT COUNT(*)
++--------+
+| orders |
++--------+
+|      4 |
++--------+
