@@ -15,8 +15,15 @@ async function initDb(env = process.env, { reset = false } = {}) {
   const { database, waitForConnections, connectionLimit, ...conn } = cfg;
   const admin = await mysql.createConnection({ ...conn, multipleStatements: true });
   try {
-    await admin.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`);
-    await admin.query(`USE \`${database}\``);
+    // 교수님 서버처럼 DB(db_cafe_1 등)가 이미 만들어져 있고 CREATE DATABASE 권한이 없을 수 있다.
+    // 그래서 먼저 USE 해 보고, DB가 없을 때(1049)만 새로 만든다.
+    try {
+      await admin.query(`USE \`${database}\``);
+    } catch (err) {
+      if (err.errno !== 1049) throw err;
+      await admin.query(`CREATE DATABASE \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`);
+      await admin.query(`USE \`${database}\``);
+    }
     if (reset) {
       await admin.query('SET FOREIGN_KEY_CHECKS = 0');
       for (const t of TABLES) await admin.query(`DROP TABLE IF EXISTS ${t}`);
