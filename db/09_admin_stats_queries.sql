@@ -3,7 +3,7 @@
 -- Workbench 에서 이 파일을 실행해 관리자 화면의 숫자와 같은지 비교할 수 있다.
 -- 기간을 정하려면 아래 @from / @to 에 날짜를 넣는다. (NULL 이면 전체 기간, 화면의 '전체' 버튼과 같음)
 -- 서버는 ? 자리에 값을 넘기는 prepared statement 로 실행한다. 여기서는 확인용으로 변수를 쓴다.
-USE ground_cafe;
+USE db_cafe_1;
 
 SET @from = NULL;   -- 예: '2026-11-30'
 SET @to   = NULL;   -- 예: '2026-11-30'
