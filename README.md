@@ -11,18 +11,21 @@ Node.js(Express)로 만든 3계층 키오스크입니다. 화면은 서버를 �
 준비물: Node.js 20.12 이상(22 LTS 권장), git (없으면 GitHub에서 ZIP으로 받아도 됩니다)
 교수님께 받을 것: DB 서버 주소, 포트, 계정, 비밀번호, 사용할 DB 이름, MySQL 버전(8.0.16 이상이어야 합니다)
 
+명령 프롬프트(cmd)에서:
+
 ```
-git clone <이 저장소 주소>
-cd <저장소 폴더>/server
-npm.cmd ci
-npm.cmd run db:setup
-npm.cmd start
+git clone https://github.com/Choongjjn/ground-cafe-kiosk.git
+cd ground-cafe-kiosk
+npm run build
+npm start
 ```
 
-> Windows PowerShell 은 보안 정책(실행 정책) 때문에 `npm` 이 "스크립트를 실행할 수 없으므로" 오류로 막히는 경우가 많아 `npm.cmd` 로 적었습니다.
-> 명령 프롬프트(cmd)나 맥·리눅스에서는 그냥 `npm` 으로 써도 됩니다.
+- `npm run build` = 패키지 설치(`npm ci`) + DB 연결 설정. `server/.env` 가 없으면 DB 정보를 바로 묻고, 있으면 설정은 건너뜁니다. (다시 설정: `npm run setup`)
+- 그 밖에 맨 위 폴더에서 `npm run check`(DB 상태), `npm run extras`(뷰·트리거 설치), `npm test` 를 쓸 수 있습니다.
 
-- `npm run db:setup` 이 주소 · 포트 · 계정 · 비밀번호 · DB 이름을 차례로 묻습니다. **DB 이름은 교수님이 정해 준 이름을 그대로** 입력하세요.
+> Windows PowerShell 에서는 보안 정책(실행 정책) 때문에 `npm` 이 막힐 수 있습니다. 그때는 `npm.cmd run build`, `npm.cmd start` 처럼 `npm.cmd` 로 쓰거나 cmd 를 쓰세요.
+
+- DB 연결 설정(`npm run build` 또는 `npm run setup`)이 주소 · 포트 · 계정 · 비밀번호 · DB 이름을 차례로 묻습니다. **DB 이름은 교수님이 정해 준 이름을 그대로** 입력하세요.
   연결을 시험하고, 테이블이 없으면 테이블 6개와 초기 데이터(카테고리 4, 메뉴 13)를 만든 뒤 `server/.env` 에 저장합니다. 테이블이 이미 있으면 데이터를 건드리지 않습니다.
 - `npm start` 후 브라우저에서 `http://localhost:3000` 을 엽니다. 서버 창에 `데이터 저장소: MySQL` 이 보이면 연결된 것입니다. (Windows면 `2_서버실행_MySQL.bat` 더블클릭도 같습니다)
 - (선택) `npm run db:check` : 테이블별 행 수, 뷰 · 트리거 설치 여부 확인

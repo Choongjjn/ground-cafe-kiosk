@@ -1,0 +1,14 @@
+{
+  "name": "ground-cafe-kiosk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GROUND CAFE 키오스크 (Client + Express + MySQL). git clone 후 npm run build → npm start",
+  "scripts": {
+    "build": "node server/scripts/build.js",
+    "setup": "npm --prefix server run db:setup",
+    "start": "npm --prefix server start",
+    "check": "npm --prefix server run db:check",
+    "extras": "npm --prefix server run db:extras",
+    "test": "npm --prefix server test"
+  }
+}

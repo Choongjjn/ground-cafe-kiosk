@@ -35,7 +35,7 @@ const ask = (q, d = '') => {
   } catch (err) { console.error('\n연결 실패:', explainDbError(err, { host, port })); process.exit(1); }
   console.log('\n연결 성공');
 
-  const env = { DB_HOST: host, DB_PORT: port, DB_USER: user, DB_PASSWORD: password, DB_NAME: database, STORE: 'mysql' };
+  const env = { DB_HOST: host, DB_PORT: port, DB_USER: user, DB_PASSWORD: password, DB_NAME: database, STORE: 'mysql', LOG_SQL: '1' };
   try {
     const r = await initDb({ ...process.env, ...env });
     console.log(r.created ? '데이터베이스와 테이블 6개, 초기 데이터(카테고리 4, 메뉴 13)를 만들었습니다.' : '테이블이 이미 있어 그대로 두었습니다.');
@@ -43,5 +43,5 @@ const ask = (q, d = '') => {
 
   const quote = v => (/[\s#"'\\$]/.test(v) ? JSON.stringify(v) : v);
   fs.writeFileSync(ENV_FILE, Object.entries(env).map(([k, v]) => `${k}=${quote(v)}`).join('\n') + '\n');
-  console.log(`설정을 저장했습니다: server/.env (이 파일은 깃에 올리지 마세요)\n이제 '2_서버실행_MySQL.bat' 을 실행하면 됩니다.`);
+  console.log(`설정을 저장했습니다: server/.env (이 파일은 깃에 올리지 마세요)\n이제 npm start (또는 '2_서버실행_MySQL.bat') 로 서버를 켜면 됩니다.`);
 })();
